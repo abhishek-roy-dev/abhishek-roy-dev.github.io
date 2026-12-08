@@ -42,12 +42,12 @@ function openProject(button) {
         links.append(anchor);
     }
     if (project.links.website?.endsWith('.mp4')) {
-        slides.unshift({kind:'video',src:project.links.website});
+        slides.splice(1, 0, {kind:'video',src:project.links.website});
         addLink('Open video', project.links.website);
     } else {
         if (project.youtube) {
             const id = new URL(project.youtube).pathname.split('/').pop();
-            slides.unshift({kind:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id});
+            slides.splice(1, 0, {kind:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id});
             addLink('Watch on YouTube','https://www.youtube.com/watch?v='+id);
         }
         if (project.links.website) addLink('Project website',project.links.website);
